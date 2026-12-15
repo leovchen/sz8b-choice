@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="d8c">
+<meta name="build" content="d8d">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
@@ -15,7 +15,7 @@
    HTML / 入口脚本留同源，避免 jsDelivr 旧缓存命中不含本逻辑的旧版。 */
 window.__CDN_BASE="https://fastly.jsdelivr.net/gh/leovchen/sz8b-choice@main/";
 window.__IMG_BASE="https://gcore.jsdelivr.net/gh/leovchen/sz8b-choice@main/";
-window.__VDATA="d8c";
+window.__VDATA="d8d";
 window.cdnUrl=function(rel){
   if(location.protocol==="https:"&&window.__CDN_BASE&&/^data\//.test(rel))
     return window.__CDN_BASE+rel+(rel.indexOf("?")<0?"?v="+window.__VDATA:"");
@@ -70,7 +70,7 @@ document.addEventListener("error",function(e){
   --red:#a63a26; --red-soft:#f9e7e1;
   --gold:#7d5f16; --gold-soft:#f7efd8;
   --blue:#3a6288; --blue-soft:#e9eef5;
-  --purple:#6a4d8c; --purple-soft:#efe9f7;
+  --purple:#6a4d8d; --purple-soft:#efe9f7;
   --shadow:0 1px 2px rgba(60,50,35,.04),0 12px 32px -14px rgba(60,50,35,.18);
   --r:16px;
   --fs-stem:17px;
@@ -282,7 +282,7 @@ html.no-serif .sh h2,html.no-serif .tc h3,html.no-serif .sec-h h2{font-family:va
 .chip.u3{background:var(--blue-soft);color:var(--blue)}
 .chip.u4{background:var(--red-soft);color:var(--red)}
 .chip.hard{background:#f8e8e3;color:var(--red)}
-.chip.img{background:#efe9f7;color:#6a4d8c}
+.chip.img{background:#efe9f7;color:#6a4d8d}
 .chip.mock{background:var(--gold-soft);color:#7d5f16}
 .qn{margin-left:8px;font-size:12px;color:var(--ink4);font-variant-numeric:tabular-nums;flex:0 0 auto}
 .qid{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;
@@ -1046,7 +1046,7 @@ async function fetchJS(url,globalName){
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=d8c');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=d8d');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -1054,7 +1054,7 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=fetchJS('data/c'+u+'.js?v=d8c','QC_'+u).then(()=>{
+  LOADING.core[u]=fetchJS('data/c'+u+'.js?v=d8d','QC_'+u).then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true};
@@ -1109,7 +1109,7 @@ function rebuildPapers(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=d8c').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=d8d').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -1132,7 +1132,7 @@ async function ensureDetail(ids){await Promise.all(needUnits(ids).map(u=>loadDet
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=fetchJS('data/d'+u+'.js?v=d8c','QD_'+u).then(()=>{
+  LOADING.detail[u]=fetchJS('data/d'+u+'.js?v=d8d','QD_'+u).then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
@@ -1144,7 +1144,7 @@ async function loadExplC(c){
   if(c==null||c<0)return;
   if(LAZY.expl[c])return;
   if(LOADING.expl[c])return LOADING.expl[c];
-  LOADING.expl[c]=fetchJS('data/x'+c+'.js?v=d8c','QX_'+c).then(()=>{
+  LOADING.expl[c]=fetchJS('data/x'+c+'.js?v=d8d','QX_'+c).then(()=>{
     (window['QX_'+c]||[]).forEach(ex=>{
       const q=BY_ID[ex.id];
       if(!q)return;
@@ -1154,11 +1154,26 @@ async function loadExplC(c){
   }).catch(()=>{delete LOADING.expl[c];});
   return LOADING.expl[c];
 }
-/* 某题需要解析时调用：按它的 xc 取对应小片 */
-function needExpl(id){
+/* 某题需要解析时调用：按它的 xc 取对应小片。
+   自愈：若分片取到了却不含本题（旧缓存里的 xc 与当前分片边界不一致），
+   绕过缓存强拉一次，避免界面永远停在「解析正在载入…」。 */
+async function needExpl(id){
   const q=BY_ID[id];
-  if(!q)return Promise.resolve();
-  return loadExplC(q.xc).catch(()=>{});
+  if(!q)return;
+  if(q.xc==null||q.xc<0)return;
+  try{ await loadExplC(q.xc); }catch(e){}
+  if(q.expl||q.explHead||q.know||q.err||q.memo) return;
+  try{
+    const r=await fetch('data/x'+q.xc+'.js?nc='+Date.now(),{cache:'reload'});
+    if(!r.ok) throw new Error(r.status);
+    const t=await r.text();
+    if(/^\s*</.test(t)) throw new Error('bad payload');
+    (new Function(t))();
+    (window['QX_'+q.xc]||[]).forEach(ex=>{
+      const tq=BY_ID[ex.id];
+      if(tq)Object.keys(ex).forEach(k=>{ if(k!=='id')tq[k]=ex[k]; });
+    });
+  }catch(e){}
 }
 function hydrate(list){
   if(!Array.isArray(list))return;
